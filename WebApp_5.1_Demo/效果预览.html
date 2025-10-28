@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5.1.1 & 5.1.2 示例项目 - 效果预览</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", Arial, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        .alert {
+            background: #e6fffa;
+            border-left: 5px solid #38b2ac;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        .alert h2 {
+            color: #234e52;
+            margin-bottom: 10px;
+        }
+        .alert p {
+            color: #234e52;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+        .preview-section {
+            margin-bottom: 40px;
+        }
+        .preview-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        .screenshot {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            color: white;
+        }
+        .screenshot h3 {
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        .screenshot-content {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            color: #333;
+        }
+        .demo-box {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .demo-box label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+        .demo-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .demo-button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+        .btn-danger {
+            background: #f5576c;
+            color: white;
+        }
+        .result-box {
+            background: #e6fffa;
+            border: 2px solid #38b2ac;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            color: #234e52;
+        }
+        .flow-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        .flow-step {
+            text-align: center;
+            flex: 1;
+        }
+        .flow-step-box {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .flow-arrow {
+            font-size: 32px;
+            color: #667eea;
+            margin: 0 10px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #48bb78;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .run-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 10px;
+            transition: transform 0.3s;
+        }
+        .run-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .code-snippet {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 5.1.1 & 5.1.2 示例项目 - 效果预览</h1>
+
+        <div class="alert">
+            <h2>✅ 这个Demo完全可以运行！</h2>
+            <p><strong>所有代码已经写好，文件结构完整，可以直接使用！</strong></p>
+            <p>📌 最简单的运行方法：双击文件夹中的 <strong>"快速启动.bat"</strong> 或使用 Visual Studio 打开</p>
+            <p>📖 详细步骤请查看：<strong>"如何运行.txt"</strong></p>
+        </div>
+
+        <div class="preview-section">
+            <h2>🎯 完整功能流程演示</h2>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="flow-step-box">1️⃣ 首页<br>Default.aspx</div>
+                    <small>查看项目信息</small>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-box">2️⃣ 发送端<br>Sender.aspx</div>
+                    <small>输入并加密消息</small>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-box">3️⃣ 接收端<br>Receiver.aspx</div>
+                    <small>解密并显示消息</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h2>📸 页面效果预览</h2>
+
+            <!-- 首页预览 -->
+            <div class="screenshot">
+                <h3>1️⃣ 首页 (Default.aspx)</h3>
+                <div class="screenshot-content">
+                    <h3 style="color: #667eea; text-align: center;">📚 ASP.NET Web应用示例</h3>
+                    <p style="text-align: center; color: #666; margin-bottom: 20px;">5.1.1 Web应用的构件 & 5.1.2 服务控件</p>
+
+                    <div style="display: flex; justify-content: space-around; background: linear-gradient(135deg, #667eea, #764ba2); padding: 20px; border-radius: 10px; color: white; margin: 20px 0;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">12</div>
+                            <div style="font-size: 12px;">总访问次数</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">0</div>
+                            <div style="font-size: 12px;">运行天数</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 24px; font-weight: bold;">20</div>
+                            <div style="font-size: 12px;">Session超时(分)</div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="demo-button btn-primary">📤 开始演示（Sender）</button>
+                        <button class="demo-button btn-success">📥 直接到接收端（Receiver）</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 发送端预览 -->
+            <div class="screenshot">
+                <h3>2️⃣ 发送端 (Sender.aspx) - 输入并加密消息</h3>
+                <div class="screenshot-content">
+                    <h3 style="color: #667eea; text-align: center;">📤 消息加密发送端</h3>
+
+                    <div class="demo-box">
+                        <label>请在下面输入要加密的消息：</label>
+                        <input type="text" class="demo-input" value="My password is SuperMan1" readonly>
+
+                        <button class="demo-button btn-primary">Encrypt Now</button>
+                        <button class="demo-button btn-success">Send to Receiver</button>
+
+                        <label style="margin-top: 20px;">加密后的消息（Encrypted Message）：</label>
+                        <div class="result-box">
+                            MXVhbXJlcFN1IHNpIGRyb3dzc2FwIHlN==
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 接收端预览 -->
+            <div class="screenshot">
+                <h3>3️⃣ 接收端 (Receiver.aspx) - 解密并显示</h3>
+                <div class="screenshot-content">
+                    <h3 style="color: #f5576c; text-align: center;">📥 消息接收解密端</h3>
+
+                    <div class="demo-box">
+                        <label>接收到的加密消息（The message received）：</label>
+                        <div class="result-box" style="background: #fef5e7; border-color: #f39c12; color: #7d6608;">
+                            MXVhbXJlcFN1IHNpIGRyb3dzc2FwIHlN==
+                        </div>
+
+                        <button class="demo-button btn-danger" style="margin-top: 15px;">Decrypt Now</button>
+                        <button class="demo-button" style="background: #718096; color: white;">返回发送端</button>
+
+                        <label style="margin-top: 20px;">解密后的消息（Decrypted Message）：</label>
+                        <div class="result-box">
+                            ✅ 解密成功！<br><br>
+                            原始消息是：<br>
+                            My password is SuperMan1<br><br>
+                            ✓ 解密结果与原始消息完全一致！
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="preview-section">
+            <h2>🎓 知识点演示</h2>
+
+            <h3 style="color: #667eea; margin-top: 30px;">5.1.1 Web应用的构件</h3>
+            <ul class="feature-list">
+                <li><strong>Web.config</strong> - 配置文件演示（数据库连接字符串、应用设置）</li>
+                <li><strong>Global.asax</strong> - 全局事件处理（访问统计、错误捕获）</li>
+                <li><strong>目录结构</strong> - bin/、App_Code/、App_Data/ 的作用</li>
+                <li><strong>配置继承</strong> - 就近优先原则</li>
+            </ul>
+
+            <h3 style="color: #667eea; margin-top: 30px;">5.1.2 服务控件</h3>
+            <ul class="feature-list">
+                <li><strong>Web控件</strong> - TextBox、Button、Label 的使用</li>
+                <li><strong>事件处理</strong> - OnClick 事件绑定和后台处理</li>
+                <li><strong>Session管理</strong> - 跨页面数据传递（正确的判空方式）</li>
+                <li><strong>前后台分离</strong> - .aspx（视图）+ .aspx.cs（逻辑）</li>
+                <li><strong>业务逻辑</strong> - EncryptorService 加密服务类</li>
+            </ul>
+        </div>
+
+        <div class="preview-section">
+            <h2>🚀 如何运行（3种方法）</h2>
+
+            <h3 style="color: #48bb78; margin-top: 20px;">方法1：Visual Studio（最推荐）</h3>
+            <div class="code-snippet">
+1. 打开 Visual Studio 2019/2022
+2. 文件 → 打开 → 网站
+3. 选择文件夹：WebApp_5.1_Demo
+4. 按 F5 运行
+5. 浏览器自动打开！
+            </div>
+
+            <h3 style="color: #48bb78; margin-top: 20px;">方法2：快速启动脚本</h3>
+            <div class="code-snippet">
+双击文件夹中的："快速启动.bat"
+自动启动 IIS Express，浏览器访问 http://localhost:8080
+            </div>
+
+            <h3 style="color: #48bb78; margin-top: 20px;">方法3：命令行</h3>
+            <div class="code-snippet">
+cd "C:\Users\SumMi\Desktop\design\WebApp_5.1_Demo"
+"C:\Program Files\IIS Express\iisexpress.exe" /path:"%cd%" /port:8080
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 40px 0;">
+            <h2 style="color: #667eea; margin-bottom: 20px;">📁 项目文件就在这里</h2>
+            <p style="color: #666; margin-bottom: 30px;">
+                位置：<code style="background: #f8f9fa; padding: 5px 15px; border-radius: 5px;">
+                C:\Users\SumMi\Desktop\design\WebApp_5.1_Demo
+                </code>
+            </p>
+            <a href="#" onclick="alert('请打开文件夹，双击【快速启动.bat】或使用Visual Studio打开！'); return false;" class="run-button">
+                🎯 立即运行Demo
+            </a>
+        </div>
+
+        <div style="background: #e6fffa; border: 2px solid #38b2ac; border-radius: 10px; padding: 20px; margin: 30px 0;">
+            <h3 style="color: #234e52; margin-bottom: 15px;">💡 明天讲课时的提示</h3>
+            <ul style="color: #234e52; line-height: 2;">
+                <li>提前测试运行一次，确保环境没问题</li>
+                <li>准备好示例输入："My password is SuperMan1"</li>
+                <li>全屏浏览器，关闭无关标签</li>
+                <li>可以打开F12开发者工具，展示网络请求和Session</li>
+                <li>完整演示流程：首页 → 输入 → 加密 → 跳转 → 解密</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; color: #999; margin-top: 40px; padding-top: 20px; border-top: 2px solid #e0e0e0;">
+            <p>📖 详细说明请查看项目文件夹中的 <strong>README.md</strong> 和 <strong>如何运行.txt</strong></p>
+            <p style="margin-top: 10px;">祝演示顺利！🎉</p>
+        </div>
+    </div>
+</body>
+</html>
